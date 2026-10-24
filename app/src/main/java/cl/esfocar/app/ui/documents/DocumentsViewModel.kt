@@ -21,7 +21,8 @@ import kotlinx.coroutines.launch
 
 data class DocumentsUiState(
     val documents: List<DocumentEntity> = emptyList(),
-    val isImporting: Boolean = false
+    val isImporting: Boolean = false,
+    val searchQuery: String = ""
 )
 
 class DocumentsViewModel(
@@ -30,6 +31,7 @@ class DocumentsViewModel(
 ) : ViewModel() {
 
     private val importing = MutableStateFlow(false)
+    private val _searchQuery = MutableStateFlow("")
 
     // Mensajes de una sola vez (snackbar)
     private val _messages = Channel<String>(Channel.BUFFERED)
@@ -40,11 +42,30 @@ class DocumentsViewModel(
         session.userId.flatMapLatest { id ->
             if (id == null) flowOf(emptyList<DocumentEntity>()) else repository.observe(id)
         },
-        importing
-    ) { documents, isImporting ->
-        DocumentsUiState(documents, isImporting)
+        importing,
+        _searchQuery // <-- Combinamos la consulta de búsqueda
+    ) { documents, isImporting, query ->
+
+        // Filtramos la lista por el nombre del documento o por el tipo de archivo (p. ej., pdf)
+        val filteredList = if (query.isBlank()) {
+            documents
+        } else {
+            documents.filter { doc ->
+                doc.nombre.contains(query, ignoreCase = true)
+            }
+        }
+
+        DocumentsUiState(
+            documents = filteredList,
+            isImporting = isImporting,
+            searchQuery = query
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DocumentsUiState())
 
+    // Función para actualizar el texto que escribe el usuario en el buscador
+    fun onSearchQueryChange(newQuery: String) {
+        _searchQuery.value = newQuery
+    }
     fun importDocument(uri: Uri) {
         val userId = session.userId.value ?: return
         viewModelScope.launch {
