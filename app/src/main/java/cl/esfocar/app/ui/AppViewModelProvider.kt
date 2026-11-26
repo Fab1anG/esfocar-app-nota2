@@ -9,6 +9,7 @@ import cl.esfocar.app.ui.auth.LoginViewModel
 import cl.esfocar.app.ui.auth.RegisterViewModel
 import cl.esfocar.app.ui.auth.SessionViewModel
 import cl.esfocar.app.ui.documents.DocumentsViewModel
+import cl.esfocar.app.ui.asignaturas.AsignaturasViewModel
 
 private fun CreationExtras.app(): EsfocarApplication =
     this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as EsfocarApplication
@@ -22,6 +23,12 @@ object AppViewModelProvider {
         }
         initializer {
             DocumentsViewModel(app().container.documentRepository, app().container.sessionManager)
+        }
+        initializer {
+            AsignaturasViewModel(
+                app().container.catalogoRepository,
+                app().container.resultadoRepository
+            )
         }
     }
 }

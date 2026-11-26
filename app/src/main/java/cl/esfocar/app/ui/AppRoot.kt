@@ -64,7 +64,10 @@ import cl.esfocar.app.ui.home.HomeScreen
 import cl.esfocar.app.ui.home.ProfileScreen
 import cl.esfocar.app.ui.navigation.Routes
 import kotlinx.coroutines.launch
-
+import cl.esfocar.app.ui.asignaturas.AsignaturasScreen
+import cl.esfocar.app.ui.contenido.ContenidoScreen
+import cl.esfocar.app.ui.trivia.TriviaScreen
+import cl.esfocar.app.ui.caso.CasoScreen
 private data class TopLevelDestination(
     val route: String,
     val label: String,
@@ -73,6 +76,7 @@ private data class TopLevelDestination(
 
 private val topLevelDestinations = listOf(
     TopLevelDestination(Routes.HOME, "Inicio", Icons.Default.Home),
+    TopLevelDestination(Routes.ASIGNATURAS, "Asignaturas", Icons.Default.Description),
     TopLevelDestination(Routes.DOCUMENTS, "Documentos", Icons.Default.Description),
     TopLevelDestination(Routes.PROFILE, "Perfil", Icons.Default.Person)
 )
@@ -118,14 +122,26 @@ fun EsfocarAppRoot() {
     }
 
     val isViewer = route?.startsWith("viewer") == true
-    val showTopBar = route in drawerRoutes || route == Routes.LOGOUT || isViewer
+    val isContenido = route == Routes.CONTENIDO
+    val isTrivia = route == Routes.TRIVIA
+    val isCaso = route == Routes.CASO
+
+    val showTopBar = route in drawerRoutes ||
+            route == Routes.LOGOUT || isViewer ||
+            isContenido || isTrivia || isCaso
+
     val showBottomBar = route in drawerRoutes
+
     val title = when {
         route == Routes.HOME -> "ESFOCAR"
+        route == Routes.ASIGNATURAS -> "Asignaturas"
         route == Routes.DOCUMENTS -> "Documentos"
         route == Routes.PROFILE -> "Mi perfil"
         route == Routes.LOGOUT -> "Cerrar sesión"
         isViewer -> "Documento"
+        isContenido -> "Contenido"
+        isTrivia -> "Trivia"
+        isCaso -> "Caso práctico"
         else -> "ESFOCAR"
     }
 
@@ -259,6 +275,57 @@ fun EsfocarAppRoot() {
                         userName = user?.nombre,
                         onGoToDocuments = { navController.navigateTopLevel(Routes.DOCUMENTS) }
                     )
+                }
+                composable(Routes.ASIGNATURAS) {
+                    AsignaturasScreen(
+                        onUnidadClick = { unidadId ->
+                            navController.navigate(Routes.contenido(unidadId))
+                        }
+                    )
+                }
+                composable(
+                    route = Routes.CONTENIDO,
+                    arguments = listOf(
+                        navArgument(Routes.CONTENIDO_ARG) {
+                            type = NavType.IntType
+                        }
+                    )
+                ) { entry ->
+                    val unidadId = entry.arguments?.getInt(Routes.CONTENIDO_ARG) ?: 0
+
+                    ContenidoScreen(
+                        unidadId = unidadId,
+                        onPracticar = {
+                            navController.navigate(Routes.trivia(unidadId))
+                        },
+                        onCasoClick = { casoId ->
+                            navController.navigate(Routes.caso(casoId))
+                        }
+                    )
+                }
+                composable(
+                    route = Routes.TRIVIA,
+                    arguments = listOf(
+                        navArgument(Routes.CONTENIDO_ARG) {
+                            type = NavType.IntType
+                        }
+                    )
+                ) { entry ->
+                    val unidadId = entry.arguments?.getInt(Routes.CONTENIDO_ARG) ?: 0
+
+                    TriviaScreen(unidadId = unidadId)
+                }
+                composable(
+                    route = Routes.CASO,
+                    arguments = listOf(
+                        navArgument(Routes.CASO_ARG) {
+                            type = NavType.IntType
+                        }
+                    )
+                ) { entry ->
+                    val casoId = entry.arguments?.getInt(Routes.CASO_ARG) ?: 0
+
+                    CasoScreen(casoId = casoId)
                 }
                 composable(Routes.DOCUMENTS) {
                     DocumentsScreen(
