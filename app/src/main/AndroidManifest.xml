@@ -1,18 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Offline-first: la app funciona sin conexión; INTERNET se usa solo para
+         sincronizar contenido nuevo (nunca resultados del alumno). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Solo para el recordatorio de estudio opcional (notificación local). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:name=".EsfocarApplication"
-        android:allowBackup="false"
-        android:icon="@drawable/ic_launcher"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.Esfocar">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize"
+            android:label="@string/app_name"
             android:theme="@style/Theme.Esfocar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -20,17 +30,40 @@
             </intent-filter>
         </activity>
 
-        <!-- Permite abrir los documentos guardados con otras apps (Word, visores PDF) -->
+        <!-- Widget de inicio: racha, meta diaria y repaso del día. -->
+        <receiver
+            android:name=".widget.ProgresoWidget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_progreso_info" />
+        </receiver>
+
+        <receiver
+            android:name=".notificaciones.RecordatorioReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".notificaciones.ArranqueReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Compartir el progreso como imagen o PDF. -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
+            android:authorities="${applicationId}.archivos"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
-
     </application>
 
 </manifest>

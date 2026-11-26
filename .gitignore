@@ -3,10 +3,16 @@
 /local.properties
 /.idea/
 .DS_Store
-/build/
-/captures/
-.externalNativeBuild/
-.cxx/
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+app/build/
 *.apk
 *.aab
-app/build/
+*.hprof
+
+# Firma de release: nunca se sube
+keystore/
+keystore.properties

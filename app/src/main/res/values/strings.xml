@@ -1,4 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ESFOCAR</string>
+    <string name="app_tagline">Repaso y autoevaluación</string>
+    <string name="sample_data_notice">Contenido de ejemplo (ficticio) — Fase 1</string>
+    <string name="widget_descripcion">Tu racha de estudio y el repaso del día</string>
 </resources>

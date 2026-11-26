@@ -1,82 +1,174 @@
-# ESFOCAR – App de estudio y autoevaluación
+# ESFOCAR — App de repaso y autoevaluación
 
-Aplicación móvil Android (Kotlin + Jetpack Compose + Material 3) para la Escuela de Formación de Carabineros (ESFOCAR). Esta entrega corresponde al **Encargo con presentación (Nota 2)** de DSY1105 – Desarrollo de Aplicaciones Móviles.
+MVP académico para la **Escuela de Formación de Carabineros (ESFOCAR)**
+(DSY1105 — Desarrollo de Aplicaciones Móviles, Duoc UC).
 
-> Alcance de esta entrega: base de la app con registro, inicio/cierre de sesión y gestión de documentos (PDF y Word). Trivia, rúbricas y asistente IA quedan para siguientes entregas.
+App móvil de repaso, autoevaluación (trivia) y análisis de casos que
+complementa el estudio de los estudiantes en formación, pensada para funcionar
+**offline-first** (incluso sin conectividad).
 
-## Integrantes
+> Solo se usan **datos ficticios/sintéticos**. No hay nombres, RUT, correos ni
+> fotografías reales, ni conexión a sistemas internos de la institución.
 
-- Fabian Godoy
-- (agregar integrantes del equipo)
+> Documentación técnica completa (pauta, arquitectura, servicios, validaciones, pruebas, APK y guía de defensa): [`docs/DOCUMENTACION_TECNICA.md`](docs/DOCUMENTACION_TECNICA.md).
 
-## Cómo ejecutar
+## Estado por fases
 
-1. Instalar **Android Studio** (Ladybug 2024.2 o superior) con JDK 17.
-2. `File > Open` y elegir esta carpeta; esperar la sincronización de Gradle (descarga dependencias y crea el wrapper si falta).
-3. Crear/usar un emulador (API 26+) o un teléfono con depuración USB.
-4. Ejecutar la configuración **app** (▶).
-5. Pruebas unitarias: `./gradlew test` (validadores y hash de contraseñas).
+- [x] **Fase 0** — Análisis y diseño (historias de usuario, modelo de datos, dataset ficticio).
+- [x] **Fase 1** — Interfaz: proyecto Kotlin/Compose que compila, tema Material 3
+      con la paleta institucional, navegación funcional y 6 pantallas con datos
+      de ejemplo hardcodeados.
+- [x] **Fase 2** — Lógica y persistencia local (Room): `AppDatabase` desde la
+      `Application`, repositorios, ViewModels, datos reales desde Room, carga
+      inicial del dataset ficticio y guardado de resultados.
+- [x] **Fase 3** — Backend Spring Boot (`backend/`) + sincronización de contenido
+      con Retrofit (HU-07).
+- [x] **Fase 4** — Pulido visual y funcional, asistente **Esfocarito** (chat offline),
+      modos de práctica (HU-08/09/10) y pruebas unitarias.
+- [x] **Fase 5 (entrega)** — APK firmado en modo release con R8 (ver `docs/ENTREGA.md`), niveles de Esfocarito y rediseño UX.
+- [x] **Fase 5 (cierre)** — estabilización, CI, calidad pedagógica, asistente más tolerante, widget de inicio, chat rediseñado y pruebas instrumentadas (ver `docs/ROADMAP.md` y `PENDIENTES.md`; queda lo que requiere dispositivo físico).
 
-## Cumplimiento de requerimientos
+### Fase 2 — lo implementado
 
-| Requerimiento | Dónde se cumple |
-|---|---|
-| Diseño visual con Material 3 | `ui/theme/` (esquema de color verde/amarillo, claro y oscuro) y componentes M3 en todas las vistas (Scaffold, TopAppBar, NavigationBar, Drawer, Cards, FAB, diálogos, Snackbar) |
-| Formularios validados | `LoginScreen`, `RegisterScreen`; reglas en `util/Validators.kt`; errores por campo, indicador de fortaleza de contraseña y checkbox de términos |
-| Navegación funcional | `ui/AppRoot.kt` + `ui/navigation/Routes.kt` (Navigation Compose, pila limpia en login/logout, estado guardado entre pestañas) |
-| Gestión de estado | ViewModels con `StateFlow` + `UiState` (`LoginViewModel`, `RegisterViewModel`, `SessionViewModel`, `DocumentsViewModel`); UI con `collectAsStateWithLifecycle` |
-| Almacenamiento local | Room (`data/local/`: usuarios y documentos), SharedPreferences para la sesión (`SessionManager`) y archivos en el almacenamiento privado de la app |
-| Uso de recursos nativos (archivos PDF/Word) | Selector del sistema (`ActivityResultContracts.OpenDocument`), `PdfRenderer` para ver PDF dentro de la app, `FileProvider` + `Intent.ACTION_VIEW` para abrir Word con otra app |
-| Animaciones | Entrada escalonada (`StaggeredItem`), transiciones entre pantallas, barras que aparecen/desaparecen, reordenamiento de la lista (`animateItem`), barra de fortaleza animada, burbuja flotante del asistente |
+- `EsfocarApplication` instancia `AppDatabase` y puebla Room la primera vez
+  desde `assets/dataset_ficticio.json` (`ContenidoImporter`).
+- `CatalogoRepository` (contenido) y `ResultadoRepository` (respuestas y progreso).
+- Un `ViewModel` por pantalla; las pantallas ya no usan datos hardcodeados.
+- Cada respuesta de trivia/caso se guarda como `Resultado`. El progreso por
+  asignatura se calcula desde los resultados (ítem respondido = al menos una
+  respuesta; correcto según la más reciente), no se almacena.
+- Las notas se muestran con 2 decimales **truncados** (4.95 ≠ 4.96).
 
-### Vistas y funciones pedidas
+### Fase 3 — lo implementado
 
-| Pedido | Implementación |
-|---|---|
-| Menú | Menú lateral (`ModalNavigationDrawer`) en `AppRoot.kt` |
-| Barra superior e inferior | `CenterAlignedTopAppBar` y `NavigationBar` (Inicio · Documentos · Perfil) |
-| Registrar usuarios | `RegisterScreen` |
-| Iniciar sesión | `LoginScreen` |
-| Cierre de sesión | `LogoutScreen` (confirmación), accesible desde menú, barra superior y perfil |
-| Cargar documentos | `DocumentsScreen` → botón «Cargar documento» (PDF, DOC, DOCX, máx. 20 MB) |
-| Visualizar documentos | `DocumentViewerScreen` (PDF en la app; Word con app externa) |
-| Eliminar documentos | Botón de papelera con diálogo de confirmación; borra archivo y registro |
+- `backend/`: microservicio Spring Boot (Kotlin) de solo lectura con
+  `GET /api/v1/version` y `GET /api/v1/contenido`. Sirve el dataset ficticio
+  (`contenido.json`, versión 4) como DTOs; nunca recibe resultados de alumnos.
+- La app consulta la versión y, si hay una más nueva, descarga e importa el
+  contenido a Room (upsert, ids estables). Los resultados no se tocan.
+- Botón "Sincronizar contenido" en Inicio. Sin conexión o con el servidor caído
+  solo muestra un aviso: estudiar y autoevaluarse nunca se bloquea.
+- El permiso `INTERNET` se usa para esto y para la consulta opcional a la API pública de Wikipedia ("Saber más" en cada unidad; solo viaja el tema que el alumno escribe); el HTTP plano está permitido
+  únicamente en `debug` (emulador → `http://10.0.2.2:8081/`).
 
-> «En un futuro: rúbricas» → el modelo `DocumentEntity` y las pantallas quedaron genéricos para reutilizarse con rúbricas.
+### Fase 4 — lo implementado
 
-## Arquitectura
+- **Esfocarito**, la mascota/asistente: carabinero en pixel art con 6 poses, animado
+  (respira y "salta" al reaccionar). En Trivia y Casos aparece completo a la izquierda
+  y reacciona a cada respuesta; en el resto de la app es una burbuja flotante que abre el chat.
+- **Chat del asistente** 100 % offline y parametrizado (sin IA externa, como indica el caso
+  para el MVP): responde sobre el contenido real de Room, cuenta el progreso y las notas
+  (2 decimales sin aproximar), ofrece atajos y toma preguntas de práctica dentro de la
+  conversación guardando el resultado.
+- **Practicar**: práctica aleatoria (HU-10, hasta 30 preguntas como el examen real),
+  repaso de falladas (HU-09) y filtro por dificultad (HU-08).
+- **Burbuja movible**: se arrastra a cualquier lugar. Al agarrarla se sujeta el gorro, se agranda
+  y se balancea; al soltarla saluda, rebota y se acomoda en el borde más cercano (sin textos).
+  Un toque abre el chat y recuerda su posición.
+- Inicio rediseñado (hero con degradado institucional), alternativas con letras, íconos y
+  colores animados, pantalla de resultado con nota, anillos de progreso por asignatura.
+- El asistente **no inventa**: si el tema no está en el material cargado, lo dice y muestra
+  de qué sí puede hablar. Contenido de ejemplo sobre la función del carabinero y los
+  principios de actuación (se reemplazará por el proyecto educativo oficial de ESFOCAR).
+- Pruebas unitarias: progreso/notas, modos de práctica y motor del asistente.
+- **Widget de inicio** con la racha, la meta diaria y el repaso del día (se agrega desde el selector de widgets del launcher).
+
+### Fase 4 (extensión) — constancia, evaluación y experiencia de uso
+
+Todo se guarda y se calcula **en el dispositivo**; el backend sigue sin recibir datos del alumno.
+Las versiones de Room pasan a 2 con una migración que no toca los resultados existentes.
+
+- **Racha y meta diaria** (10 ejercicios) y **7 logros**, derivados de los resultados
+  (sin tablas extra). Esfocarito celebra al cumplir la meta.
+- **Favoritos y notas propias** en cada contenido, con pantalla "Favoritos y notas".
+  Sin clave foránea a propósito: la sincronización reemplaza contenido y borraría las notas.
+- **Repaso del día** (repetición espaciada): una pregunta fallada vuelve a los 1, 3 y 7 días;
+  los aciertos hechos antes de tiempo no adelantan el plan. "Repasar falladas" sigue igual.
+- **Simulacro cronometrado**: hasta 30 preguntas en 45 minutos, sin retroalimentación,
+  navegación entre preguntas y nota final por asignatura; las sin responder cuentan como
+  incorrectas. Queda un historial en Progreso.
+- **Estadísticas**: evolución de la nota por día, unidades más débiles y más fuertes
+  (umbral 60 %) y simulacros recientes.
+- **Buscador** en contenidos, preguntas y casos (sin distinguir tildes ni mayúsculas).
+- **Ajustes**: tema automático/claro/oscuro, tamaño de letra (4 niveles) y nombre.
+- **Recordatorio de estudio**: notificación local diaria a la hora elegida (alarma inexacta,
+  sin permisos especiales; se reagenda al reiniciar). Pide `POST_NOTIFICATIONS` solo al activarlo.
+- **Bienvenida** de 3 pantallas con el nombre del alumno para el saludo.
+- **Compartir progreso** como imagen (PNG) o PDF.
+- **Meta diaria configurable** (5, 10, 15 o 20 ejercicios) y **mensajes de Esfocarito** en Inicio
+  según el día: meta cumplida, racha en riesgo, cuánto falta, etc.
+- **Simulacro por asignatura**: se elige "Todas" o una asignatura; el tiempo es proporcional
+  (1,5 min por pregunta, 30 preguntas = 45 min).
+- **Copia de seguridad**: exportar/importar el progreso, simulacros, favoritos y notas como JSON
+  (validado antes de importar; el archivo nunca se envía al servidor) y **reiniciar** el progreso
+  con confirmación.
+- Accesibilidad: descripciones de contenido, objetivos táctiles de 48 dp, roles en las
+  opciones del simulacro y acción de TalkBack en la burbuja del asistente.
+
+## Stack
+
+| Capa | Tecnología |
+| --- | --- |
+| Lenguaje / UI | Kotlin, Jetpack Compose, Material Design 3 |
+| Arquitectura | MVVM (Composables + ViewModels, repositorios en `data/`) |
+| Persistencia local | Room / SQLite — fuente de verdad, offline-first |
+| Backend remoto | Microservicio Spring Boot |
+| Consumo remoto | Retrofit: backend propio (contenido) y API externa de Wikipedia; nunca se envían resultados del alumno |
+| Pruebas | JUnit + coroutines-test |
+| Build | Gradle Kotlin DSL, minSdk 26, compileSdk 34, JDK 17 |
+
+## Estructura de paquetes
 
 ```
-cl.esfocar.app
-├── data/            AppContainer (inyección manual), SessionManager
-│   ├── local/       Room: entidades, DAOs y AppDatabase
-│   └── repository/  AuthRepository, DocumentRepository
+app/src/main/java/com/duoc/esfocar/app/
+├── MainActivity.kt
+├── EsfocarApplication.kt   (Room + seed + repositorios)
 ├── ui/
-│   ├── theme/       Color.kt, Theme.kt (Material 3)
-│   ├── navigation/  Routes.kt
-│   ├── components/  AppTextField, StaggeredItem, AssistantBubble
-│   ├── auth/        Login, Registro, Logout + ViewModels
-│   ├── home/        Inicio y Perfil
-│   ├── documents/   Lista, visor, PdfPages + ViewModel
-│   └── AppRoot.kt   Drawer + barras + NavHost
-└── util/            Validators, PasswordHasher, FileUtils
+│   ├── theme/        Color.kt, Type.kt, Theme.kt (Material 3)
+│   ├── navigation/   Screen.kt, EsfocarNavHost.kt
+│   ├── components/   AssistantMascot.kt, CommonUi.kt
+│   ├── AppViewModel.kt
+│   └── screens/      home, asignaturas, contenido, practicar, trivia, caso, progreso,
+│                     asistente (chat) — cada una con su ViewModel
+└── data/
+    ├── local/        entity/, dao/, relation/, AppDatabase.kt, ContenidoImporter.kt, remote/ContenidoApi.kt
+    └── repository/   CatalogoRepository, ResultadoRepository, Modelos.kt
 ```
 
-Patrón: **MVVM** con flujo de datos unidireccional (UI → ViewModel → Repository → Room/archivos → StateFlow → UI).
+## Backend (Fase 3)
 
-La navegación se guía por la sesión: al iniciar sesión o registrarse el `SessionManager` cambia y `AppRoot` lleva al usuario a Inicio; al cerrar sesión lo devuelve a Login limpiando la pila.
+```bash
+cd backend
+./gradlew bootRun        # http://localhost:8081  (puerto configurable con PORT)
+./gradlew test
+```
 
-## Decisiones y limitaciones conocidas
+Con el emulador de Android, la app llega al backend en `http://10.0.2.2:8081/`
+(`BASE_URL` en `app/build.gradle.kts`). Para un dispositivo físico, cambia esa URL
+por la IP de tu PC en la red local.
 
-- Las contraseñas se guardan con hash SHA-256 + sal, solo en el dispositivo (sin backend). Para producción se usaría un KDF (PBKDF2/Argon2) y autenticación en servidor.
-- Los archivos se **copian** al almacenamiento privado de la app, por lo que siguen disponibles aunque el original se mueva o borre.
-- La paleta es provisoria hasta recibir el manual de marca de ESFOCAR.
-- La burbuja del asistente es un marcador de posición; después se reemplazará por el sprite del carabinerito.
+## Paleta institucional
 
-## Flujo de trabajo (Git)
+| Color | Hex | Uso |
+| --- | --- | --- |
+| Verde Carabineros | `#0B4228` / `#07301D` | Primario institucional |
+| Dorado / escudo | `#C9971F` | Secundario y acentos |
 
-- Rama `main`: siempre estable. Cada tarea del tablero en una rama `feature/<tarea>`.
-- Commits pequeños en español, en imperativo (`Agrega validación de correo`).
-- Pull Request hacia `main` con revisión de otro integrante.
+> El manual de marca oficial (Pantone exactos) aún no ha sido enviado; los hex
+> son una aproximación.
 
-Más detalle de GitHub y Trello en [`docs/GITHUB_Y_TRELLO.md`](docs/GITHUB_Y_TRELLO.md). Guion de la defensa en [`docs/GUION_PRESENTACION.md`](docs/GUION_PRESENTACION.md).
+## Compilar
+
+Requisitos: JDK 17 y Android SDK (plataforma 34).
+
+```bash
+./gradlew assembleDebug
+```
+
+Para instalar en un dispositivo/emulador:
+
+```bash
+./gradlew installDebug
+./gradlew testDebugUnitTest
+./gradlew connectedDebugAndroidTest   # pruebas instrumentadas (migración de Room y UI); requiere emulador o teléfono
+```

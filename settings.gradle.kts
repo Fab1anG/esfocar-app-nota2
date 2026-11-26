@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ESFOCAR"
+rootProject.name = "Esfocar"
 include(":app")

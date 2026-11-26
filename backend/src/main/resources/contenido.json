@@ -1,0 +1,1152 @@
+{
+  "version": 5,
+  "asignaturas": [
+    {
+      "id": 1,
+      "nombre": "Formación Institucional",
+      "descripcion": "Proyecto educativo de la escuela: misión, visión y valores.",
+      "unidades": [
+        {
+          "id": 1,
+          "nombre": "Proyecto Educativo",
+          "orden": 1,
+          "contenidos": [
+            {
+              "id": 1,
+              "titulo": "Misión de la escuela",
+              "texto": "Formar profesionales íntegros, disciplinados y comprometidos con el servicio a la comunidad, capaces de actuar con criterio y apego a la normativa vigente.",
+              "fuente": "Material de ejemplo (ficticio) · Formación Institucional"
+            },
+            {
+              "id": 2,
+              "titulo": "Valores institucionales",
+              "texto": "Disciplina, integridad, respeto por la dignidad de las personas y sentido de servicio público.",
+              "fuente": "Material de ejemplo (ficticio) · Formación Institucional"
+            },
+            {
+              "id": 9,
+              "titulo": "Visión de la escuela (contenido nuevo)",
+              "texto": "Ser reconocida como una escuela de excelencia en la formación de profesionales al servicio de la comunidad.",
+              "fuente": "Material de ejemplo (ficticio) · Formación Institucional"
+            },
+            {
+              "id": 10,
+              "titulo": "Función del carabinero",
+              "texto": "El carabinero tiene como función dar eficacia al derecho, resguardar el orden público y la seguridad pública, prevenir la comisión de delitos y auxiliar a la comunidad, siempre con respeto a la dignidad y a los derechos de las personas. (Contenido de ejemplo; se reemplazará por el proyecto educativo oficial de ESFOCAR.)",
+              "fuente": "Material de ejemplo (ficticio) · Formación Institucional"
+            },
+            {
+              "id": 11,
+              "titulo": "Principios de actuación policial",
+              "texto": "La actuación policial se rige por la legalidad, la necesidad, la proporcionalidad y el respeto a los derechos humanos: se actúa solo con fundamento legal, usando los medios estrictamente necesarios y en proporción a la situación. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Formación Institucional"
+            }
+          ],
+          "preguntas": [
+            {
+              "id": 1,
+              "enunciado": "¿Cuál de los siguientes es un valor institucional declarado?",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 1,
+                  "texto": "Disciplina",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: la disciplina es un valor central del perfil."
+                },
+                {
+                  "id": 2,
+                  "texto": "Indiferencia",
+                  "correcta": false,
+                  "retroalimentacion": "No corresponde a un valor institucional."
+                },
+                {
+                  "id": 3,
+                  "texto": "Improvisación",
+                  "correcta": false,
+                  "retroalimentacion": "La actuación policial se rige por protocolos, no por improvisación."
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "enunciado": "La misión de la escuela apunta principalmente a…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 4,
+                  "texto": "Formar profesionales íntegros y comprometidos con el servicio",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: integridad y servicio a la comunidad."
+                },
+                {
+                  "id": 5,
+                  "texto": "Aumentar el número de matriculados",
+                  "correcta": false,
+                  "retroalimentacion": "El foco es formativo, no estadístico."
+                },
+                {
+                  "id": 6,
+                  "texto": "Competir con otras instituciones",
+                  "correcta": false,
+                  "retroalimentacion": "No es parte de la misión declarada."
+                }
+              ]
+            },
+            {
+              "id": 9,
+              "enunciado": "La visión de la escuela aspira a ser reconocida por…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 25,
+                  "texto": "Su excelencia en la formación",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: la visión apunta a la excelencia formativa."
+                },
+                {
+                  "id": 26,
+                  "texto": "Su tamaño de infraestructura",
+                  "correcta": false,
+                  "retroalimentacion": "La visión no se define por infraestructura."
+                },
+                {
+                  "id": 27,
+                  "texto": "Su cantidad de convenios deportivos",
+                  "correcta": false,
+                  "retroalimentacion": "No forma parte de la visión declarada."
+                }
+              ]
+            },
+            {
+              "id": 11,
+              "enunciado": "¿Cuál es una función central del carabinero?",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 31,
+                  "texto": "Resguardar el orden público y la seguridad pública, respetando los derechos de las personas",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: orden y seguridad pública con respeto a la dignidad de las personas."
+                },
+                {
+                  "id": 32,
+                  "texto": "Definir qué conductas son delito",
+                  "correcta": false,
+                  "retroalimentacion": "Eso lo define la ley, no la policía."
+                },
+                {
+                  "id": 33,
+                  "texto": "Resolver juicios y dictar sentencias",
+                  "correcta": false,
+                  "retroalimentacion": "Corresponde a los tribunales, no a la función policial."
+                }
+              ]
+            }
+          ],
+          "casos": [
+            {
+              "id": 1,
+              "titulo": "Situación: actuación bajo presión",
+              "situacion": "Un alumno en práctica observa que un compañero relata un hecho con datos imprecisos. ¿Cuál es la actuación más alineada con los valores institucionales?",
+              "alternativas": [
+                {
+                  "id": 1,
+                  "texto": "Verificar los antecedentes antes de informar",
+                  "recomendada": true,
+                  "retroalimentacion": "Recomendado: la integridad exige exactitud y verificación."
+                },
+                {
+                  "id": 2,
+                  "texto": "Repetir la versión tal como la escuchó",
+                  "recomendada": false,
+                  "retroalimentacion": "Riesgo de propagar información imprecisa."
+                },
+                {
+                  "id": 3,
+                  "texto": "Ignorar la situación por no ser su responsabilidad",
+                  "recomendada": false,
+                  "retroalimentacion": "Omisión contraria al deber de actuar."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nombre": "Perfil de Egreso",
+          "orden": 2,
+          "contenidos": [
+            {
+              "id": 3,
+              "titulo": "Competencias de egreso",
+              "texto": "La persona egresada aplica procedimientos, comunica con claridad, trabaja en equipo y respeta los derechos de las personas.",
+              "fuente": "Material de ejemplo (ficticio) · Formación Institucional"
+            },
+            {
+              "id": 12,
+              "titulo": "Competencias del perfil",
+              "texto": "El perfil de egreso integra competencias profesionales (procedimientos, legislación), personales (autocontrol, trabajo en equipo) y éticas (probidad, respeto a los derechos). (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Formación Institucional"
+            },
+            {
+              "id": 13,
+              "titulo": "Formación continua",
+              "texto": "El egresado asume que la formación no termina al titularse: se actualiza de manera permanente en normativa, técnicas y trato a la comunidad. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Formación Institucional"
+            }
+          ],
+          "preguntas": [
+            {
+              "id": 3,
+              "enunciado": "Una competencia transversal del perfil de egreso es…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 7,
+                  "texto": "Trabajo en equipo",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: es una competencia transversal."
+                },
+                {
+                  "id": 8,
+                  "texto": "Interpretar resultados deportivos",
+                  "correcta": false,
+                  "retroalimentacion": "No es parte del perfil."
+                },
+                {
+                  "id": 9,
+                  "texto": "Diseñar videojuegos",
+                  "correcta": false,
+                  "retroalimentacion": "No se relaciona con la formación."
+                }
+              ]
+            },
+            {
+              "id": 12,
+              "enunciado": "Una competencia de tipo ético del perfil de egreso es…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 34,
+                  "texto": "La probidad",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: la probidad es una competencia ética central."
+                },
+                {
+                  "id": 35,
+                  "texto": "El manejo de planillas",
+                  "correcta": false,
+                  "retroalimentacion": "Es una habilidad técnica, no ética."
+                },
+                {
+                  "id": 36,
+                  "texto": "La velocidad de escritura",
+                  "correcta": false,
+                  "retroalimentacion": "No es una competencia ética."
+                }
+              ]
+            },
+            {
+              "id": 13,
+              "enunciado": "¿Qué significa asumir la formación continua?",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 37,
+                  "texto": "Actualizarse permanentemente después de titularse",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: la formación no termina con el título."
+                },
+                {
+                  "id": 38,
+                  "texto": "Estudiar solo antes de los exámenes",
+                  "correcta": false,
+                  "retroalimentacion": "El estudio ocasional no es formación continua."
+                },
+                {
+                  "id": 39,
+                  "texto": "Delegar la actualización en otras personas",
+                  "correcta": false,
+                  "retroalimentacion": "La actualización es responsabilidad de cada egresado."
+                }
+              ]
+            }
+          ],
+          "casos": [
+            {
+              "id": 5,
+              "titulo": "Situación: oportunidad de actualizarse",
+              "situacion": "Se ofrece a los alumnos un curso voluntario de actualización normativa fuera del horario. ¿Qué actitud es coherente con el perfil de egreso?",
+              "alternativas": [
+                {
+                  "id": 85,
+                  "texto": "Participar, pues la formación es continua",
+                  "recomendada": true,
+                  "retroalimentacion": "Recomendado: coherente con la formación continua."
+                },
+                {
+                  "id": 86,
+                  "texto": "Omitirlo porque no es obligatorio",
+                  "recomendada": false,
+                  "retroalimentacion": "Desaprovecha una instancia de formación."
+                },
+                {
+                  "id": 87,
+                  "texto": "Ir solo para firmar la asistencia",
+                  "recomendada": false,
+                  "retroalimentacion": "Falta de integridad."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Procedimientos Policiales",
+      "descripcion": "Buenas prácticas y protocolos de actuación frente a situaciones simuladas.",
+      "unidades": [
+        {
+          "id": 3,
+          "nombre": "Control de Identidad",
+          "orden": 1,
+          "contenidos": [
+            {
+              "id": 4,
+              "titulo": "Concepto",
+              "texto": "El control de identidad es una diligencia regulada que debe ejecutarse con respeto a la dignidad y a las garantías de la persona.",
+              "fuente": "Material de ejemplo (ficticio) · Procedimientos Policiales"
+            },
+            {
+              "id": 14,
+              "titulo": "Cómo se realiza",
+              "texto": "Al solicitar la identificación se informa el motivo, se mantiene un trato respetuoso y se verifica la identidad en el lugar, sin prolongar la diligencia más de lo necesario. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Procedimientos Policiales"
+            },
+            {
+              "id": 15,
+              "titulo": "Registro de la diligencia",
+              "texto": "Toda actuación debe quedar registrada con fecha, hora, lugar y motivo, de modo que pueda ser revisada posteriormente. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Procedimientos Policiales"
+            }
+          ],
+          "preguntas": [
+            {
+              "id": 4,
+              "enunciado": "El control de identidad debe practicarse siempre…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 10,
+                  "texto": "Con respeto a la dignidad y las garantías",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: la dignidad es un límite permanente."
+                },
+                {
+                  "id": 11,
+                  "texto": "Con la fuerza mínima necesaria solo si hay resistencia",
+                  "correcta": false,
+                  "retroalimentacion": "La consideración de la dignidad aplica siempre, no solo ante resistencia."
+                },
+                {
+                  "id": 12,
+                  "texto": "Sin explicar el motivo al ciudadano",
+                  "correcta": false,
+                  "retroalimentacion": "Se debe informar el motivo de la diligencia."
+                }
+              ]
+            },
+            {
+              "id": 10,
+              "enunciado": "Ante un control de identidad, la persona controlada tiene derecho a…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 28,
+                  "texto": "Conocer el motivo de la diligencia",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: debe informarse el motivo."
+                },
+                {
+                  "id": 29,
+                  "texto": "Que se le retenga sin explicación",
+                  "correcta": false,
+                  "retroalimentacion": "No existe fundamento para retener sin motivo."
+                },
+                {
+                  "id": 30,
+                  "texto": "Que se omita su registro",
+                  "correcta": false,
+                  "retroalimentacion": "El procedimiento debe quedar registrado."
+                }
+              ]
+            },
+            {
+              "id": 14,
+              "enunciado": "Al solicitar la identificación a una persona, lo primero es…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 40,
+                  "texto": "Informar el motivo del control",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: la transparencia es parte del procedimiento."
+                },
+                {
+                  "id": 41,
+                  "texto": "Pedir que se retire del lugar",
+                  "correcta": false,
+                  "retroalimentacion": "No corresponde al procedimiento."
+                },
+                {
+                  "id": 42,
+                  "texto": "Revisar sus pertenencias sin explicación",
+                  "correcta": false,
+                  "retroalimentacion": "Se requiere fundamento y respeto de las garantías."
+                }
+              ]
+            },
+            {
+              "id": 15,
+              "enunciado": "¿Qué datos deben registrarse de un control de identidad?",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 43,
+                  "texto": "Fecha, hora, lugar y motivo",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: permite revisar la actuación después."
+                },
+                {
+                  "id": 44,
+                  "texto": "Solo el nombre del funcionario",
+                  "correcta": false,
+                  "retroalimentacion": "Es insuficiente para revisar la diligencia."
+                },
+                {
+                  "id": 45,
+                  "texto": "Nada, si la persona colaboró",
+                  "correcta": false,
+                  "retroalimentacion": "El registro se hace siempre."
+                }
+              ]
+            },
+            {
+              "id": 16,
+              "enunciado": "El control debe prolongarse…",
+              "dificultad": "Difícil",
+              "alternativas": [
+                {
+                  "id": 46,
+                  "texto": "Solo el tiempo estrictamente necesario",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: principio de necesidad y proporcionalidad."
+                },
+                {
+                  "id": 47,
+                  "texto": "Hasta que la persona se incomode",
+                  "correcta": false,
+                  "retroalimentacion": "Es un uso desproporcionado de la autoridad."
+                },
+                {
+                  "id": 48,
+                  "texto": "Lo que decida libremente cada funcionario",
+                  "correcta": false,
+                  "retroalimentacion": "Debe ajustarse a la norma, no al arbitrio."
+                }
+              ]
+            }
+          ],
+          "casos": [
+            {
+              "id": 2,
+              "titulo": "Situación: identificación en vía pública",
+              "situacion": "Durante un patrullaje se solicita identificación a una persona que colabora de inmediato. ¿Cuál es la mejor actuación?",
+              "alternativas": [
+                {
+                  "id": 4,
+                  "texto": "Informar el motivo y tratar con respeto",
+                  "recomendada": true,
+                  "retroalimentacion": "Recomendado: transparencia y trato digno."
+                },
+                {
+                  "id": 5,
+                  "texto": "Elevar el tono para mostrar autoridad",
+                  "recomendada": false,
+                  "retroalimentacion": "El uso desproporcionado de autoridad es incorrecto."
+                },
+                {
+                  "id": 6,
+                  "texto": "Retener a la persona sin motivo",
+                  "recomendada": false,
+                  "retroalimentacion": "No existe fundamento para retener."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nombre": "Procedimiento de Detención",
+          "orden": 2,
+          "contenidos": [
+            {
+              "id": 5,
+              "titulo": "Reglas básicas",
+              "texto": "La detención exige un fundamento legal, comunicación de derechos y registro oportuno del procedimiento.",
+              "fuente": "Material de ejemplo (ficticio) · Procedimientos Policiales"
+            },
+            {
+              "id": 16,
+              "titulo": "Derechos del detenido",
+              "texto": "Toda persona detenida debe ser informada de forma clara del motivo de su detención y de sus derechos, y se debe permitir que se comunique con un familiar o abogado. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Procedimientos Policiales"
+            },
+            {
+              "id": 17,
+              "titulo": "Uso proporcional de la fuerza",
+              "texto": "La fuerza se usa solo cuando es indispensable, en la menor medida posible y cesa apenas desaparece la necesidad. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Procedimientos Policiales"
+            }
+          ],
+          "preguntas": [
+            {
+              "id": 5,
+              "enunciado": "Toda detención debe comunicar a la persona…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 13,
+                  "texto": "Sus derechos de forma comprensible",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: comunicación de derechos."
+                },
+                {
+                  "id": 14,
+                  "texto": "Solo el número de causa interna",
+                  "correcta": false,
+                  "retroalimentacion": "No cumple el deber de información."
+                },
+                {
+                  "id": 15,
+                  "texto": "Nada hasta llegar al cuartel",
+                  "correcta": false,
+                  "retroalimentacion": "Los derechos se informan de inmediato."
+                }
+              ]
+            },
+            {
+              "id": 17,
+              "enunciado": "¿Qué debe comunicarse a una persona detenida?",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 49,
+                  "texto": "El motivo de la detención y sus derechos",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: es una obligación del procedimiento."
+                },
+                {
+                  "id": 50,
+                  "texto": "Solo su nombre",
+                  "correcta": false,
+                  "retroalimentacion": "Es insuficiente."
+                },
+                {
+                  "id": 51,
+                  "texto": "Nada hasta llegar al cuartel",
+                  "correcta": false,
+                  "retroalimentacion": "La comunicación no puede postergarse."
+                }
+              ]
+            },
+            {
+              "id": 18,
+              "enunciado": "El uso de la fuerza debe cesar…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 52,
+                  "texto": "Cuando desaparece la necesidad que lo justificó",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: principio de necesidad."
+                },
+                {
+                  "id": 53,
+                  "texto": "Cuando el funcionario lo estime conveniente",
+                  "correcta": false,
+                  "retroalimentacion": "No depende de la conveniencia."
+                },
+                {
+                  "id": 54,
+                  "texto": "Nunca durante el procedimiento",
+                  "correcta": false,
+                  "retroalimentacion": "Debe cesar apenas sea posible."
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "enunciado": "Un detenido pide avisar a un familiar. Lo correcto es…",
+              "dificultad": "Difícil",
+              "alternativas": [
+                {
+                  "id": 55,
+                  "texto": "Permitirlo conforme a la normativa",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: es un derecho del detenido."
+                },
+                {
+                  "id": 56,
+                  "texto": "Negarlo para evitar demoras",
+                  "correcta": false,
+                  "retroalimentacion": "Un derecho no se niega por conveniencia."
+                },
+                {
+                  "id": 57,
+                  "texto": "Condicionarlo a que confiese",
+                  "correcta": false,
+                  "retroalimentacion": "Está prohibido condicionar derechos."
+                }
+              ]
+            }
+          ],
+          "casos": [
+            {
+              "id": 3,
+              "titulo": "Situación: comunicación de derechos",
+              "situacion": "Durante un procedimiento simulado de detención, la persona detenida se muestra alterada. ¿Cuál es la mejor actuación respecto de la comunicación de derechos?",
+              "alternativas": [
+                {
+                  "id": 7,
+                  "texto": "Comunicar sus derechos de forma clara apenas sea posible",
+                  "recomendada": true,
+                  "retroalimentacion": "Recomendado: los derechos se informan de inmediato y de forma comprensible."
+                },
+                {
+                  "id": 8,
+                  "texto": "Esperar a que se calme y comunicarlos en el cuartel",
+                  "recomendada": false,
+                  "retroalimentacion": "La comunicación no puede postergarse."
+                },
+                {
+                  "id": 9,
+                  "texto": "Omitir la comunicación si la persona no escucha",
+                  "recomendada": false,
+                  "retroalimentacion": "El deber de informar se mantiene."
+                }
+              ]
+            },
+            {
+              "id": 6,
+              "titulo": "Situación: uso de la fuerza",
+              "situacion": "Durante una detención simulada, la persona deja de resistirse y se queda quieta. ¿Qué corresponde hacer?",
+              "alternativas": [
+                {
+                  "id": 88,
+                  "texto": "Cesar el uso de la fuerza y continuar el procedimiento",
+                  "recomendada": true,
+                  "retroalimentacion": "Recomendado: la fuerza cesa al desaparecer la necesidad."
+                },
+                {
+                  "id": 89,
+                  "texto": "Seguir aplicando fuerza para asegurar la obediencia",
+                  "recomendada": false,
+                  "retroalimentacion": "Es un uso desproporcionado."
+                },
+                {
+                  "id": 90,
+                  "texto": "Abandonar el procedimiento",
+                  "recomendada": false,
+                  "retroalimentacion": "Se debe concluir el procedimiento conforme a la norma."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Derecho y Legislación",
+      "descripcion": "Nociones legales aplicadas a la función policial.",
+      "unidades": [
+        {
+          "id": 5,
+          "nombre": "Nociones de Derecho Penal",
+          "orden": 1,
+          "contenidos": [
+            {
+              "id": 6,
+              "titulo": "Principio de legalidad",
+              "texto": "No hay delito ni pena sin ley previa que los establezca.",
+              "fuente": "Material de ejemplo (ficticio) · Derecho y Legislación"
+            },
+            {
+              "id": 18,
+              "titulo": "Principio de legalidad",
+              "texto": "Nadie puede ser sancionado por una conducta que la ley no haya descrito como delito antes de que ocurriera. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Derecho y Legislación"
+            },
+            {
+              "id": 19,
+              "titulo": "Presunción de inocencia",
+              "texto": "Toda persona se presume inocente mientras no se acredite su responsabilidad en un juicio con las debidas garantías. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Derecho y Legislación"
+            }
+          ],
+          "preguntas": [
+            {
+              "id": 6,
+              "enunciado": "El principio de legalidad penal implica que…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 16,
+                  "texto": "No hay delito ni pena sin ley previa",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: principio de legalidad."
+                },
+                {
+                  "id": 17,
+                  "texto": "La costumbre crea delitos",
+                  "correcta": false,
+                  "retroalimentacion": "La costumbre no crea delitos."
+                },
+                {
+                  "id": 18,
+                  "texto": "La autoridad define delitos caso a caso",
+                  "correcta": false,
+                  "retroalimentacion": "Solo la ley define delitos y penas."
+                }
+              ]
+            },
+            {
+              "id": 20,
+              "enunciado": "El principio de legalidad significa que…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 58,
+                  "texto": "No hay delito ni pena sin una ley previa que lo establezca",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto."
+                },
+                {
+                  "id": 59,
+                  "texto": "La pena puede ser creada después del hecho",
+                  "correcta": false,
+                  "retroalimentacion": "Se prohíbe aplicar penas retroactivas."
+                },
+                {
+                  "id": 60,
+                  "texto": "El funcionario define qué conductas son delito",
+                  "correcta": false,
+                  "retroalimentacion": "Solo la ley las define."
+                }
+              ]
+            },
+            {
+              "id": 21,
+              "enunciado": "La presunción de inocencia implica que…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 61,
+                  "texto": "Se es inocente hasta que se acredite lo contrario",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto."
+                },
+                {
+                  "id": 62,
+                  "texto": "Quien es detenido es culpable",
+                  "correcta": false,
+                  "retroalimentacion": "La detención no acredita culpabilidad."
+                },
+                {
+                  "id": 63,
+                  "texto": "El detenido debe probar su inocencia ante el funcionario",
+                  "correcta": false,
+                  "retroalimentacion": "No corresponde al detenido."
+                }
+              ]
+            }
+          ],
+          "casos": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "Ética y Valores",
+      "descripcion": "Integridad, probidad y uso racional de la fuerza.",
+      "unidades": [
+        {
+          "id": 6,
+          "nombre": "Integridad y Probidad",
+          "orden": 1,
+          "contenidos": [
+            {
+              "id": 7,
+              "titulo": "Probidad",
+              "texto": "Actuar con rectitud, transparencia y sin conflicto de interés.",
+              "fuente": "Material de ejemplo (ficticio) · Ética y Valores"
+            },
+            {
+              "id": 20,
+              "titulo": "Qué es la probidad",
+              "texto": "La probidad es la conducta honesta e intachable en el ejercicio de la función, que antepone el interés general al personal. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Ética y Valores"
+            },
+            {
+              "id": 21,
+              "titulo": "Conflictos de interés",
+              "texto": "Ante un posible conflicto de interés el funcionario debe informarlo y abstenerse, para resguardar la imparcialidad. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Ética y Valores"
+            }
+          ],
+          "preguntas": [
+            {
+              "id": 7,
+              "enunciado": "La probidad exige, entre otras cosas…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 19,
+                  "texto": "Actuar con transparencia y sin conflicto de interés",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: rectitud y transparencia."
+                },
+                {
+                  "id": 20,
+                  "texto": "Priorizar beneficios personales",
+                  "correcta": false,
+                  "retroalimentacion": "Contrario a la probidad."
+                },
+                {
+                  "id": 21,
+                  "texto": "Ocultar información por conveniencia",
+                  "correcta": false,
+                  "retroalimentacion": "La transparencia es exigible."
+                }
+              ]
+            },
+            {
+              "id": 22,
+              "enunciado": "Un ejemplo de falta a la probidad es…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 64,
+                  "texto": "Aceptar un obsequio a cambio de favorecer a alguien",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: antepone el interés personal."
+                },
+                {
+                  "id": 65,
+                  "texto": "Registrar fielmente una actuación",
+                  "correcta": false,
+                  "retroalimentacion": "Es una conducta correcta."
+                },
+                {
+                  "id": 66,
+                  "texto": "Informar un posible conflicto de interés",
+                  "correcta": false,
+                  "retroalimentacion": "Es lo que se espera del funcionario."
+                }
+              ]
+            },
+            {
+              "id": 23,
+              "enunciado": "Ante un conflicto de interés, lo correcto es…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 67,
+                  "texto": "Informarlo y abstenerse de intervenir",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: resguarda la imparcialidad."
+                },
+                {
+                  "id": 68,
+                  "texto": "Ocultarlo si nadie se entera",
+                  "correcta": false,
+                  "retroalimentacion": "Contraría la probidad."
+                },
+                {
+                  "id": 69,
+                  "texto": "Resolverlo a favor del conocido",
+                  "correcta": false,
+                  "retroalimentacion": "Vulnera la imparcialidad."
+                }
+              ]
+            }
+          ],
+          "casos": [
+            {
+              "id": 7,
+              "titulo": "Situación: ofrecimiento de un obsequio",
+              "situacion": "Un comerciante ofrece un obsequio a un funcionario como agradecimiento por haber atendido su denuncia. ¿Cuál es la mejor actuación?",
+              "alternativas": [
+                {
+                  "id": 91,
+                  "texto": "Rechazarlo con amabilidad e informar si corresponde",
+                  "recomendada": true,
+                  "retroalimentacion": "Recomendado: resguarda la probidad."
+                },
+                {
+                  "id": 92,
+                  "texto": "Aceptarlo si nadie lo ve",
+                  "recomendada": false,
+                  "retroalimentacion": "Contraría la probidad."
+                },
+                {
+                  "id": 93,
+                  "texto": "Aceptarlo y atender primero su caso en el futuro",
+                  "recomendada": false,
+                  "retroalimentacion": "Favoritismo indebido."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Comunicación y Redacción",
+      "descripcion": "Redacción clara de partes e informes.",
+      "unidades": [
+        {
+          "id": 7,
+          "nombre": "Partes Policiales",
+          "orden": 1,
+          "contenidos": [
+            {
+              "id": 8,
+              "titulo": "Estructura de un parte",
+              "texto": "Un parte policial ordena los hechos de forma cronológica, precisa y sin adjetivaciones innecesarias.",
+              "fuente": "Material de ejemplo (ficticio) · Comunicación y Redacción"
+            },
+            {
+              "id": 22,
+              "titulo": "Estructura del parte",
+              "texto": "Un parte policial describe de forma ordenada quién, qué, cuándo, dónde y cómo ocurrió el hecho, con lenguaje claro y objetivo. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Comunicación y Redacción"
+            },
+            {
+              "id": 23,
+              "titulo": "Objetividad",
+              "texto": "El parte consigna hechos observables y no opiniones, sospechas ni juicios personales. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Comunicación y Redacción"
+            }
+          ],
+          "preguntas": [
+            {
+              "id": 8,
+              "enunciado": "Un parte policial debe redactarse principalmente…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 22,
+                  "texto": "De forma clara, precisa y cronológica",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto: claridad y precisión."
+                },
+                {
+                  "id": 23,
+                  "texto": "Con opiniones personales",
+                  "correcta": false,
+                  "retroalimentacion": "Las opiniones no corresponden en un parte."
+                },
+                {
+                  "id": 24,
+                  "texto": "Omitiendo detalles relevantes",
+                  "correcta": false,
+                  "retroalimentacion": "La omisión afecta la exactitud."
+                }
+              ]
+            },
+            {
+              "id": 24,
+              "enunciado": "Un parte policial debe ser…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 70,
+                  "texto": "Claro, ordenado y objetivo",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto."
+                },
+                {
+                  "id": 71,
+                  "texto": "Extenso y con opiniones personales",
+                  "correcta": false,
+                  "retroalimentacion": "La opinión no corresponde."
+                },
+                {
+                  "id": 72,
+                  "texto": "Breve, aunque omita datos relevantes",
+                  "correcta": false,
+                  "retroalimentacion": "Debe contener los datos esenciales."
+                }
+              ]
+            },
+            {
+              "id": 25,
+              "enunciado": "¿Cuál de estas frases es objetiva?",
+              "dificultad": "Difícil",
+              "alternativas": [
+                {
+                  "id": 73,
+                  "texto": "«La persona gritaba y golpeó la puerta»",
+                  "correcta": true,
+                  "retroalimentacion": "Describe hechos observables."
+                },
+                {
+                  "id": 74,
+                  "texto": "«Era evidente que es una mala persona»",
+                  "correcta": false,
+                  "retroalimentacion": "Es un juicio personal."
+                },
+                {
+                  "id": 75,
+                  "texto": "«Seguramente planeaba algo»",
+                  "correcta": false,
+                  "retroalimentacion": "Es una sospecha, no un hecho."
+                }
+              ]
+            }
+          ],
+          "casos": [
+            {
+              "id": 8,
+              "titulo": "Situación: redacción de un parte",
+              "situacion": "Al redactar un parte, un funcionario siente que la persona involucrada parecía culpable. ¿Cómo debe proceder?",
+              "alternativas": [
+                {
+                  "id": 94,
+                  "texto": "Consignar solo los hechos observados",
+                  "recomendada": true,
+                  "retroalimentacion": "Recomendado: objetividad."
+                },
+                {
+                  "id": 95,
+                  "texto": "Escribir su impresión personal como hecho",
+                  "recomendada": false,
+                  "retroalimentacion": "Es un juicio, no un hecho."
+                },
+                {
+                  "id": 96,
+                  "texto": "Omitir los datos que no le parezcan importantes",
+                  "recomendada": false,
+                  "retroalimentacion": "Se deben consignar los datos relevantes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nombre": "Comunicación con la comunidad",
+          "orden": 2,
+          "contenidos": [
+            {
+              "id": 24,
+              "titulo": "Escucha activa",
+              "texto": "Escuchar sin interrumpir, mirar a la persona y repetir lo esencial de su relato ayuda a entender el problema y genera confianza. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Comunicación y Redacción"
+            },
+            {
+              "id": 25,
+              "titulo": "Lenguaje claro",
+              "texto": "Hablar con palabras simples, sin tecnicismos innecesarios, facilita que la persona comprenda lo que ocurre y qué debe hacer. (Contenido de ejemplo.)",
+              "fuente": "Material de ejemplo (ficticio) · Comunicación y Redacción"
+            }
+          ],
+          "preguntas": [
+            {
+              "id": 26,
+              "enunciado": "La escucha activa consiste en…",
+              "dificultad": "Fácil",
+              "alternativas": [
+                {
+                  "id": 76,
+                  "texto": "Escuchar sin interrumpir y confirmar lo comprendido",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto."
+                },
+                {
+                  "id": 77,
+                  "texto": "Responder antes de que termine la persona",
+                  "correcta": false,
+                  "retroalimentacion": "Interrumpir impide entender."
+                },
+                {
+                  "id": 78,
+                  "texto": "Mirar el teléfono mientras habla",
+                  "correcta": false,
+                  "retroalimentacion": "Demuestra desinterés."
+                }
+              ]
+            },
+            {
+              "id": 27,
+              "enunciado": "Al explicar un trámite a una persona, conviene usar…",
+              "dificultad": "Media",
+              "alternativas": [
+                {
+                  "id": 79,
+                  "texto": "Un lenguaje simple y sin tecnicismos innecesarios",
+                  "correcta": true,
+                  "retroalimentacion": "Correcto."
+                },
+                {
+                  "id": 80,
+                  "texto": "Términos jurídicos complejos",
+                  "correcta": false,
+                  "retroalimentacion": "Dificulta la comprensión."
+                },
+                {
+                  "id": 81,
+                  "texto": "Frases cortantes para ahorrar tiempo",
+                  "correcta": false,
+                  "retroalimentacion": "Perjudican el trato."
+                }
+              ]
+            }
+          ],
+          "casos": [
+            {
+              "id": 4,
+              "titulo": "Situación: persona angustiada que pide ayuda",
+              "situacion": "Una persona llega a la unidad muy alterada y habla de forma atropellada para denunciar un robo. ¿Cuál es la mejor actuación?",
+              "alternativas": [
+                {
+                  "id": 82,
+                  "texto": "Mantener la calma, escucharla y pedirle que relate los hechos con orden",
+                  "recomendada": true,
+                  "retroalimentacion": "Recomendado: calma y escucha activa."
+                },
+                {
+                  "id": 83,
+                  "texto": "Pedirle que vuelva cuando se tranquilice",
+                  "recomendada": false,
+                  "retroalimentacion": "Se le niega atención sin motivo."
+                },
+                {
+                  "id": 84,
+                  "texto": "Interrumpirla para completar un formulario rápido",
+                  "recomendada": false,
+                  "retroalimentacion": "Interrumpir empeora la comunicación."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
