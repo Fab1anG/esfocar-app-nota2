@@ -82,7 +82,7 @@ fun SaberMasCard(temaInicial: String, modifier: Modifier = Modifier) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Saber más (Wikipedia)", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Busca un tema en Wikipedia para ampliar lo que estudiaste. Necesita conexión; es opcional.",
+                "Busca un tema en Wikipedia para ampliar lo que estudiaste. Necesita conexión la primera vez; los temas ya consultados se ven sin internet.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

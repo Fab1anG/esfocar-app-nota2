@@ -144,8 +144,17 @@ cd backend
 ```
 
 Con el emulador de Android, la app llega al backend en `http://10.0.2.2:8081/`
-(`BASE_URL` en `app/build.gradle.kts`). Para un dispositivo físico, cambia esa URL
-por la IP de tu PC en la red local.
+(`BASE_URL`). **`10.0.2.2` solo existe en el emulador**: en un teléfono físico la
+sincronización fallará hasta que apuntes a otra dirección. Opciones:
+
+- Compilar con `./gradlew assembleDebug -PbaseUrl=http://192.168.1.50:8081` (IP de tu PC en
+  la red; solo el APK *debug* permite HTTP plano) o guardar `esfocar.baseUrl=...` en
+  `local.properties`.
+- Publicar el backend con HTTPS y usar esa URL (válida también en *release*).
+- Cambiarla sin recompilar en *Ajustes → Servidor de contenido*.
+
+La app **no necesita el servidor para funcionar**: el contenido viene empaquetado y la
+sincronización es opcional. "Saber más" (Wikipedia) guarda los temas consultados para verlos sin internet.
 
 ## Paleta institucional
 

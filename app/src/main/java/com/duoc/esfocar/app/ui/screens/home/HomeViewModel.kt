@@ -58,7 +58,7 @@ class HomeViewModel(
                 is SyncResultado.Actualizado -> "Contenido actualizado (versión ${r.version})."
                 SyncResultado.YaActualizado -> "Ya tienes el contenido más reciente."
                 is SyncResultado.Error ->
-                    "No se pudo sincronizar. Puedes seguir estudiando sin conexión."
+                    "No se pudo sincronizar: ${r.motivo} Puedes seguir estudiando sin conexión."
             }
             _sync.update { SyncUiState(sincronizando = false, mensaje = mensaje) }
         }

@@ -2,6 +2,7 @@ package com.duoc.esfocar.app
 
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
+import com.duoc.esfocar.app.data.repository.CacheReferenciasPrefs
 import com.duoc.esfocar.app.data.repository.ReferenciaRepository
 import com.duoc.esfocar.app.data.remote.WikipediaApi
 import android.app.Application
@@ -60,8 +61,15 @@ class EsfocarApplication : Application() {
     }
 
     /** API del backend con la URL que el alumno tenga guardada en Ajustes (por defecto, la del emulador). */
-    private fun api(): ContenidoApi =
-        Retrofit.Builder().baseUrl(preferencias.urlServidor.value).build().create(ContenidoApi::class.java)
+    private fun api(): ContenidoApi {
+        // Timeouts cortos: sin servidor o sin internet la sincronización falla rápido en vez de colgarse.
+        val cliente = OkHttpClient.Builder()
+            .connectTimeout(8, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .build()
+        return Retrofit.Builder().baseUrl(preferencias.urlServidor.value).client(cliente).build()
+            .create(ContenidoApi::class.java)
+    }
 
     /** API externa (Wikipedia). Wikimedia exige un User-Agent que identifique a la app. */
     private val wikipediaApi: WikipediaApi by lazy {
@@ -83,7 +91,10 @@ class EsfocarApplication : Application() {
             .create(WikipediaApi::class.java)
     }
 
-    val referenciaRepository: ReferenciaRepository by lazy { ReferenciaRepository(wikipediaApi) }
+    // Con caché: los temas ya consultados en "Saber más" se muestran también sin conexión.
+    val referenciaRepository: ReferenciaRepository by lazy {
+        ReferenciaRepository(wikipediaApi, CacheReferenciasPrefs(getSharedPreferences("referencias", MODE_PRIVATE)))
+    }
 
     val syncRepository: SyncRepository by lazy {
         SyncRepository(database, { api() }, getSharedPreferences("sync", MODE_PRIVATE))

@@ -17,6 +17,20 @@ sealed interface SyncResultado {
     data class Error(val motivo: String) : SyncResultado
 }
 
+/** Traduce las excepciones de red a un motivo que el alumno pueda entender y reportar. */
+object MotivoRed {
+    fun describir(e: Throwable): String = when {
+        e is java.net.UnknownHostException -> "No hay conexión a internet o la dirección no existe."
+        e is java.net.SocketTimeoutException -> "El servidor tardó demasiado en responder."
+        e is java.net.ConnectException ->
+            "No se pudo conectar con el servidor (¿está encendido y es la dirección correcta?)."
+        e.message?.contains("CLEARTEXT", ignoreCase = true) == true ->
+            "Android bloquea HTTP sin cifrar hacia esa dirección; usa una URL https://."
+        e is retrofit2.HttpException -> "El servidor respondió con error ${e.code()}."
+        else -> e.message ?: e.javaClass.simpleName
+    }
+}
+
 /**
  * Sincroniza contenido nuevo desde el backend (HU-07). Es un extra: cualquier falla
  * se reporta como [SyncResultado.Error] y nunca bloquea el estudio offline.
@@ -59,7 +73,7 @@ class SyncRepository(
         throw e // cancelar una corrutina no es un error de red: se deja pasar
     } catch (e: Exception) {
         // Sin internet, servidor caído, JSON mal formado… todo se informa como Error y la app sigue.
-        SyncResultado.Error(e.message ?: e.javaClass.simpleName)
+        SyncResultado.Error(MotivoRed.describir(e))
     }
 
     private companion object {

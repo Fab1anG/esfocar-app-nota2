@@ -230,7 +230,8 @@ fun AjustesScreen(onBack: () -> Unit) {
             Seccion("Servidor de contenido") {
                 Text(
                     "Dirección del backend para sincronizar. En el emulador usa http://10.0.2.2:8081; " +
-                        "en un teléfono conectado por USB, http://localhost:8081 (con adb reverse tcp:8081 tcp:8081).",
+                        "en un teléfono, la URL https:// donde esté publicado el backend (o, por USB, " +
+                        "http://localhost:8081 con adb reverse tcp:8081 tcp:8081). La app funciona sin esto.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -18,8 +18,15 @@ android {
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Backend Spring Boot. 10.0.2.2 = localhost de la PC visto desde el emulador.
-        buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8081/\"")
+        // Backend Spring Boot. Se elige con `-PbaseUrl=...` o `esfocar.baseUrl` en local.properties.
+        // Por defecto 10.0.2.2 (= localhost de la PC visto desde el emulador); en un teléfono físico
+        // hay que usar la URL HTTPS donde esté publicado el backend (o la IP de la PC, solo en debug).
+        val baseUrl = (project.findProperty("baseUrl") as String?)
+            ?: Properties().apply {
+                rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+            }.getProperty("esfocar.baseUrl")
+            ?: "http://10.0.2.2:8081/"
+        buildConfigField("String", "BASE_URL", "\"${baseUrl.trimEnd('/')}/\"")
 
         vectorDrawables {
             useSupportLibrary = true
